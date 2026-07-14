@@ -29,7 +29,7 @@ const About = () => {
 
                 <div className="w-full h-[520px] photo-placeholder relative overflow-hidden">
                   <img
-                    src="/src/assets/photos/About.jpeg"
+                    src="/photos/About.jpeg"
                     alt="Gbemisola Kamar - About"
                     className={`w-full h-full object-cover object-top transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
                     onLoad={() => setImageLoaded(true)}
@@ -40,7 +40,7 @@ const About = () => {
                       <Camera size={28} strokeWidth={1} />
                       <p>about.jpg</p>
                       <p className="text-ivory-dim/30 text-center text-[0.6rem] leading-relaxed px-4">
-                        Add a portrait to<br/>src/assets/photos/about.jpg
+                        Add a portrait to<br/>public/photos/about.jpg
                       </p>
                     </div>
                   )}

@@ -217,7 +217,7 @@ const Hero = () => {
               <div className="w-full h-full photo-placeholder relative overflow-hidden">
                 {/* Try to load from assets, fall back to placeholder */}
                 <img
-                  src="/src/assets/photos/HERO.jpeg"
+                  src="/photos/HERO.jpeg"
                   alt="Gbemisola Kamar - Fashion Model"
                   className={`w-full h-full object-cover object-top transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
                   onLoad={() => setImageLoaded(true)}
@@ -228,7 +228,7 @@ const Hero = () => {
                     <Camera size={32} strokeWidth={1} />
                     <p>hero.jpg</p>
                     <p className="text-ivory-dim/30 text-center text-[0.6rem] leading-relaxed px-4">
-                      Add a portrait photo to<br/>src/assets/photos/hero.jpg
+                      Add a portrait photo to<br/>public/photos/hero.jpg
                     </p>
                   </div>
                 )}

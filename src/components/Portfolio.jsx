@@ -29,7 +29,7 @@ const PortfolioItem = ({ item, onClick }) => {
     >
       {/* Image */}
       <img
-        src={`/src/assets/photos/${item.file}`}
+        src={`/photos/${item.file}`}
         alt={`Gbemisola Kamar - ${item.category}`}
         className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
         onLoad={() => setLoaded(true)}
@@ -88,7 +88,7 @@ const Lightbox = ({ item, onClose }) => (
           onClick={(e) => e.stopPropagation()}
         >
           <img
-            src={`/src/assets/photos/${item.file}`}
+            src={`/photos/${item.file}`}
             alt={item.category}
             className="w-full h-full object-contain max-h-[80vh]"
           />
