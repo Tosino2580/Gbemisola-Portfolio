@@ -27,22 +27,26 @@ const AnimatedTitle = ({ text, className }) => {
 }
 
 const Hero = () => {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const [imageLoaded, setImageLoaded] = useState(false)
   const containerRef = useRef(null)
+  const heroImageRef = useRef(null)
 
   useEffect(() => {
+    // Only enable parallax on desktop (non-touch) devices — skip on mobile entirely
+    if (window.matchMedia('(pointer: coarse)').matches) return
+
     const handleMouseMove = (e) => {
-      const { clientX, clientY, currentTarget } = e
       const rect = containerRef.current?.getBoundingClientRect()
-      if (!rect) return
-      setMousePos({
-        x: ((clientX - rect.left) / rect.width - 0.5) * 30,
-        y: ((clientY - rect.top) / rect.height - 0.5) * 15,
-      })
+      if (!rect || !heroImageRef.current) return
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 30
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 15
+      // Directly update the DOM — zero React re-renders
+      heroImageRef.current.style.transform =
+        `perspective(1000px) rotateX(${y * 0.02}deg) rotateY(${x * -0.02}deg)`
     }
+
     const el = containerRef.current
-    el?.addEventListener('mousemove', handleMouseMove)
+    el?.addEventListener('mousemove', handleMouseMove, { passive: true })
     return () => el?.removeEventListener('mousemove', handleMouseMove)
   }, [])
 
@@ -56,29 +60,17 @@ const Hero = () => {
       ref={containerRef}
       className="relative min-h-screen flex items-center overflow-hidden bg-obsidian"
     >
-      {/* Background gradient blobs */}
+      {/* Background gradient blobs — static position, gentle pulse only */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
           className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%)',
-          }}
-          animate={{
-            x: mousePos.x * 0.5,
-            y: mousePos.y * 0.5,
-            scale: [1, 1.05, 1],
-          }}
-          transition={{ scale: { duration: 6, repeat: Infinity, ease: 'easeInOut' } }}
+          style={{ background: 'radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%)' }}
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
         />
-        <motion.div
+        <div
           className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(196,147,122,0.06) 0%, transparent 70%)',
-          }}
-          animate={{
-            x: mousePos.x * -0.3,
-            y: mousePos.y * -0.3,
-          }}
+          style={{ background: 'radial-gradient(circle, rgba(196,147,122,0.06) 0%, transparent 70%)' }}
         />
         {/* Noise overlay */}
         <div className="noise-overlay" />
@@ -196,14 +188,12 @@ const Hero = () => {
 
           {/* RIGHT: Hero Image — visible on all screens */}
           <motion.div
+            ref={heroImageRef}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.3, ease: 'easeOut' }}
             className="relative flex justify-center lg:justify-end items-center h-full"
-            style={{
-              transform: `perspective(1000px) rotateX(${mousePos.y * 0.02}deg) rotateY(${mousePos.x * -0.02}deg)`,
-              transition: 'transform 0.1s ease',
-            }}
+            style={{ willChange: 'transform', transition: 'transform 0.1s ease' }}
           >
             {/* Image frame */}
             <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] h-[420px] sm:h-[520px] lg:h-[600px]">

@@ -5,11 +5,12 @@ import { FadeUp, SlideIn } from './AnimationHelpers'
 
 // 5 clothing-focused images from the photos folder
 const CAROUSEL_IMAGES = [
+  { file: 'About.jpeg',      label: 'Portrait' },
   { file: 'DSC0005.webp',    label: 'Editorial' },
-  { file: 'DSC0274_2.webp', label: 'Lookbook' },
-  { file: 'DSC0026.webp',   label: 'Streetwear' },
-  { file: 'DSC0043.webp',   label: 'Fashion' },
-  { file: 'DSC0049.webp',   label: 'Editorial' },
+  { file: 'DSC0274_2.webp',  label: 'Lookbook' },
+  { file: 'DSC0026.webp',    label: 'Streetwear' },
+  { file: 'DSC0043.webp',    label: 'Fashion' },
+  { file: 'DSC0049.webp',    label: 'Editorial' },
 ]
 
 const INTERVAL_MS = 5000

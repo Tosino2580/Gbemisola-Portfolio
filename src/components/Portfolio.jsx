@@ -20,41 +20,42 @@ const FILTERS = ['All', 'Editorial', 'Lookbook', 'Commercial']
 
 const PortfolioItem = ({ item, onClick }) => {
   const [loaded, setLoaded] = useState(false)
-  const heightClass = item.height === 'tall' ? 'h-[380px]' : 'h-[260px]'
+  const heightClass = item.height === 'tall' ? 'h-[260px] sm:h-[380px]' : 'h-[190px] sm:h-[260px]'
 
   return (
     <div
-      className={`masonry-item ${heightClass} relative overflow-hidden group cursor-none`}
+      className={`${heightClass} relative overflow-hidden group cursor-none bg-[#141414]`}
       onClick={() => onClick(item)}
     >
       {/* Image */}
       <img
         src={`/photos/${item.file}`}
         alt={`Gbemisola Kamar - ${item.category}`}
-        className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        loading="lazy"
+        decoding="async"
+        className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
         onLoad={() => setLoaded(true)}
         onError={(e) => { e.currentTarget.style.display = 'none' }}
       />
 
       {/* Placeholder shown when image not loaded */}
       {!loaded && (
-        <div className={`absolute inset-0 photo-placeholder ${heightClass}`}>
-          <Camera size={24} strokeWidth={1} />
-          <p>{item.file}</p>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <Camera size={20} strokeWidth={1} className="text-gold/30" />
         </div>
       )}
 
       {/* Hover overlay */}
-      <div className="absolute inset-0 bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+      <div className="absolute inset-0 bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
         <div className="flex items-center justify-between w-full">
           <span className="section-label">{item.category}</span>
-          <ZoomIn size={18} className="text-gold" />
+          <ZoomIn size={16} className="text-gold" />
         </div>
       </div>
 
       {/* Category tag */}
       <div className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <span className="glass-card px-3 py-1 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-body">
+        <span className="glass-card px-2 py-1 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-body">
           {item.category}
         </span>
       </div>
@@ -156,27 +157,18 @@ const Portfolio = () => {
           </FadeUp>
         </div>
 
-        {/* Masonry grid */}
-        <motion.div
-          layout
-          className="masonry-grid"
-        >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((item) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                className="masonry-item"
-              >
-                <PortfolioItem item={item} onClick={setLightboxItem} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {/* Masonry grid — plain CSS, no layout thrashing */}
+        <div className="masonry-grid">
+          {filtered.map((item, index) => (
+            <div
+              key={item.id}
+              className="masonry-item gallery-fade-item"
+              style={{ animationDelay: `${Math.min(index, 8) * 0.05}s` }}
+            >
+              <PortfolioItem item={item} onClick={setLightboxItem} />
+            </div>
+          ))}
+        </div>
 
         {/* Bottom CTA */}
         <FadeUp delay={0.3}>

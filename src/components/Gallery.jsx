@@ -48,39 +48,41 @@ const INITIAL_ITEMS_COUNT = 9
 
 const GalleryItem = ({ item, onClick }) => {
   const [loaded, setLoaded] = useState(false)
-  const heightClass = item.height === 'tall' ? 'h-[380px]' : 'h-[260px]'
+  // Responsive heights: smaller on mobile, full size on sm+
+  const heightClass = item.height === 'tall' ? 'h-[260px] sm:h-[380px]' : 'h-[190px] sm:h-[260px]'
 
   return (
     <div
-      className={`masonry-item ${heightClass} relative overflow-hidden group cursor-none`}
+      className={`${heightClass} relative overflow-hidden group cursor-none bg-[#141414]`}
       onClick={() => onClick(item)}
     >
       <img
         src={`/photos/${item.file}`}
         alt={`Gbemisola Kamar - Gallery - ${item.category}`}
-        className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        loading="lazy"
+        decoding="async"
+        className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
         onLoad={() => setLoaded(true)}
         onError={(e) => { e.currentTarget.style.display = 'none' }}
       />
 
       {!loaded && (
-        <div className={`absolute inset-0 photo-placeholder ${heightClass}`}>
-          <Camera size={24} strokeWidth={1} />
-          <p>{item.category}</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+          <Camera size={20} strokeWidth={1} className="text-gold/30" />
         </div>
       )}
 
       {/* Hover Overlay */}
-      <div className="absolute inset-0 bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+      <div className="absolute inset-0 bg-obsidian/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
         <div className="flex items-center justify-between w-full">
           <span className="section-label">{item.category}</span>
-          <ZoomIn size={18} className="text-gold" />
+          <ZoomIn size={16} className="text-gold" />
         </div>
       </div>
 
       {/* Tag */}
       <div className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <span className="glass-card px-3 py-1 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-body">
+        <span className="glass-card px-2 py-1 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-body">
           {item.category}
         </span>
       </div>
@@ -245,27 +247,21 @@ const Gallery = () => {
           </FadeUp>
         </div>
 
-        {/* Masonry Grid */}
-        <motion.div layout className="masonry-grid">
-          <AnimatePresence mode="popLayout">
-            {visibleItems.map((item, index) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                className="masonry-item"
-              >
-                <GalleryItem
-                  item={item}
-                  onClick={() => setLightboxIndex(index)}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {/* Masonry Grid — plain CSS, no Framer Motion layout to avoid mobile lag */}
+        <div className="masonry-grid">
+          {visibleItems.map((item, index) => (
+            <div
+              key={item.id}
+              className="masonry-item gallery-fade-item"
+              style={{ animationDelay: `${Math.min(index % INITIAL_ITEMS_COUNT, 8) * 0.05}s` }}
+            >
+              <GalleryItem
+                item={item}
+                onClick={() => setLightboxIndex(index)}
+              />
+            </div>
+          ))}
+        </div>
 
         {/* Load More Button */}
         {filtered.length > visibleCount && (
