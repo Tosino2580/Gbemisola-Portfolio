@@ -8,11 +8,11 @@ const PORTFOLIO_ITEMS = [
   { id: 1, file: 'DSC0005.webp',    category: 'Editorial',  height: 'tall'   },
   { id: 2, file: 'DSC0030.webp',    category: 'Lookbook',   height: 'normal' },
   { id: 3, file: 'DSC0049.webp',    category: 'Editorial',  height: 'tall'   },
-  { id: 4, file: 'DSC0080_1.webp',  category: 'Commercial', height: 'normal' },
+  { id: 4, file: 'DSC0080.webp',    category: 'Commercial', height: 'normal' },
   { id: 5, file: 'DSC0274_2.webp',  category: 'Lookbook',   height: 'tall'   },
   { id: 6, file: 'DSC0287_1.webp',  category: 'Commercial', height: 'normal' },
   { id: 7, file: 'DSC0377.webp',    category: 'Editorial',  height: 'normal' },
-  { id: 8, file: 'DSC1072.webp',    category: 'Lookbook',   height: 'tall'   },
+  { id: 8, file: 'DSC1074_1.webp',  category: 'Lookbook',   height: 'tall'   },
   { id: 9, file: 'IMG_2371.webp',   category: 'Commercial', height: 'normal' },
 ]
 

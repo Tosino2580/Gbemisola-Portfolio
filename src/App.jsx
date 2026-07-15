@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Portfolio from './components/Portfolio'
+import Gallery from './components/Gallery'
 import ModelCard from './components/ModelCard'
 import QuoteSection from './components/QuoteSection'
 import Contact from './components/Contact'
@@ -22,6 +23,7 @@ function App() {
         <Hero />
         <About />
         <Portfolio />
+        <Gallery />
         <QuoteSection />
         <ModelCard />
         <Contact />
