@@ -96,7 +96,7 @@ const Hero = () => {
 
       {/* Main content */}
       <div className="relative z-10 w-full container-gk">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-0 items-center min-h-screen py-28">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-0 items-center min-h-screen py-28 lg:py-28 pt-32">
 
           {/* LEFT: Text Content */}
           <div className="flex flex-col justify-center">
@@ -112,12 +112,12 @@ const Hero = () => {
             </motion.div>
 
             {/* Main Title — animated letter by letter */}
-            <div className="overflow-hidden mb-2">
+            <div className="overflow-visible mb-2">
               <h1 className="font-display font-light leading-[0.9] tracking-[0.06em]">
-                <span className="block text-[clamp(3.5rem,8vw,7rem)] text-ivory">
+                <span className="block whitespace-nowrap text-[clamp(2.2rem,7vw,7rem)] text-ivory">
                   <AnimatedTitle text="GBEMISOLA" className="" />
                 </span>
-                <span className="block text-[clamp(3.5rem,8vw,7rem)] text-gold-gradient font-semibold tracking-[0.12em]">
+                <span className="block whitespace-nowrap text-[clamp(2.2rem,7vw,7rem)] text-gold-gradient font-semibold tracking-[0.12em]">
                   <AnimatedTitle text="KAMAR" className="" />
                 </span>
               </h1>
@@ -194,19 +194,19 @@ const Hero = () => {
             </motion.div>
           </div>
 
-          {/* RIGHT: Hero Image */}
+          {/* RIGHT: Hero Image — visible on all screens */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.3, ease: 'easeOut' }}
-            className="relative hidden lg:flex justify-end items-center h-full"
+            className="relative flex justify-center lg:justify-end items-center h-full"
             style={{
               transform: `perspective(1000px) rotateX(${mousePos.y * 0.02}deg) rotateY(${mousePos.x * -0.02}deg)`,
               transition: 'transform 0.1s ease',
             }}
           >
             {/* Image frame */}
-            <div className="relative w-[440px] h-[600px]">
+            <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] h-[420px] sm:h-[520px] lg:h-[600px]">
               {/* Decorative frame lines */}
               <div className="absolute -top-4 -left-4 w-16 h-16 border-t border-l border-gold/40" />
               <div className="absolute -bottom-4 -right-4 w-16 h-16 border-b border-r border-gold/40" />
@@ -215,7 +215,6 @@ const Hero = () => {
 
               {/* Main image / placeholder */}
               <div className="w-full h-full photo-placeholder relative overflow-hidden">
-                {/* Try to load from assets, fall back to placeholder */}
                 <img
                   src="/photos/HERO.webp"
                   alt="Gbemisola Kamar - Fashion Model"
@@ -234,11 +233,11 @@ const Hero = () => {
                 )}
               </div>
 
-              {/* Floating badge */}
+              {/* Floating badge — desktop only so it doesn't clip on mobile */}
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -left-12 top-1/2 -translate-y-1/2 glass-card p-4 w-36"
+                className="absolute -left-12 top-1/2 -translate-y-1/2 glass-card p-4 w-36 hidden sm:block"
               >
                 <p className="font-display text-gold text-2xl font-semibold">GK</p>
                 <p className="section-label mt-1">Lagos, Nigeria</p>
@@ -249,7 +248,7 @@ const Hero = () => {
               <motion.div
                 animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                className="absolute -right-8 bottom-24 glass-card p-3"
+                className="absolute -right-4 lg:-right-8 bottom-16 lg:bottom-24 glass-card p-3"
               >
                 <p className="section-label">Available for Bookings</p>
                 <div className="flex items-center gap-2 mt-2">
